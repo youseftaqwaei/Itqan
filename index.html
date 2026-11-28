@@ -8,10 +8,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="إتقان">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
 <style>
 /* Itqan: cream, forest green and gold taken from the logo; mosque-arch header, book-and-check mark */
@@ -532,7 +528,7 @@ function pxCard(){const P=S.px,A=P.adj||{g:0,s:0},ag=P.t?Math.max(0,Math.round((
 return `<div class='card'><h3>أسعار اليوم (د.ك للغرام)</h3><div class='row'><input id='px_g' type='number' inputmode='decimal' placeholder='غرام الذهب' value='${v(P.g)}'><input id='px_s' type='number' inputmode='decimal' placeholder='غرام الفضة' value='${v(P.s)}'><button onclick='savePx()'>حفظ يدوي</button></div><div class='mut'>فرق دار السبائك عن سعر السوق، تدخله مرة واحدة وينطبق على كل تحديث:</div><div class='row' style='margin-top:6px'><input id='ad_g' type='number' inputmode='decimal' placeholder='الذهب ٪' value='${v(A.g)}'><input id='ad_s' type='number' inputmode='decimal' placeholder='الفضة ٪' value='${v(A.s)}'><button class='g' onclick='pxAdj()'>تطبيق</button></div><div class='row'><button onclick='pxFetch(true)'>تحديث تلقائي الآن</button><label class='mut' style='display:flex;align-items:center;gap:6px'><input type='checkbox' ${P.auto===false?'':'checked'} onchange='S.px.auto=this.checked;save()'>عند فتح التطبيق</label></div><div class='mut'>${P.mk?`سعر السوق: ذهب ${P.mk.g.toFixed(3)} · فضة ${P.mk.s.toFixed(3)} د.ك/غرام${ag!=null?' · آخر تحديث قبل '+fmt(ag)+' دقيقة':''}`:'لم يُجلب سعر تلقائي بعد.'}</div>${P.err?`<div class='no'>تعذّر الجلب (${esc(P.err)}). يُستخدم آخر سعر محفوظ.</div>`:''}<div class='mut'>السعر مرجعي من السوق العالمي وليس سعر دار السبائك. التحديث التلقائي يستبدل القيم اليدوية.</div></div>`}
 setTimeout(pxAuto,1500);
 
-/* ===== مواضيع الكتب دفعة واحدة + أسعار مبسطة ===== */
+/* ===== تعديلات: مواضيع الكتب دفعة واحدة + أسعار مبسطة ===== */
 const splitT=t=>t.includes('\n')?t:t.replace(/[،,؛;]\s*/g,'\n');
 function bulkT(i){const el=$('tp_'+i),t=el.value.trim();if(!t)return;const T=parseRM(splitT(t));if(!T.some(x=>!x.h)){toast('ما وجدت مواضيع');return}const b=S.books[i];b.topics=(b.topics||[]).concat(T);b.err=0;el.value='';save();R()}
 function addBook(){const t=$('bk_t').value.trim();if(!t)return;const tp=$('bk_tp').value.trim(),T=tp?parseRM(splitT(tp)):[];S.books.push({t,tc:$('bk_tc').value.trim(),about:$('bk_ab').value.trim(),topics:T,open:true,tOpen:true});showBF=false;save();R()}
@@ -545,7 +541,7 @@ function pxCard(){const P=S.px,v=x=>x==null?'':esc(x);return `<div class='card'>
 
 function delT(i,j){S.books[i].topics.splice(j,1);save();R()}
 function topicRows(b,i){return (b.topics||[]).map((x,j)=>{const d=`<button class='x' onclick='delT(${i},${j})'><span class='ms' style='font-size:18px'>close</span></button>`;return x.h?`<div class='${x.h===1?'h1':'h2'}' style='display:flex;align-items:center'><span style='flex:1'>${esc(x.t)}</span>${d}</div>`:`<div class='it'><span class='${x.done?'mut':''}'>${esc(x.t)}</span><button class='${x.done?'':'g'}' onclick='td(${i},${j})'>${x.done?'✓ تم':'تم'}</button>${d}</div>`}).join('')}
-  
+
 R();
 </script>
 </body>
