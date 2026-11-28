@@ -543,6 +543,9 @@ function pxAuto(){const P=S.px;if(P.t&&Date.now()-P.t<600000)return;pxFetch(fals
 function pxSet(k,el){const P=S.px,v=el.value.trim();if(v===''){P['m'+k]=0;pxFetch(true)}else{P[k]=n(v);P['m'+k]=1;save();R()}}
 function pxCard(){const P=S.px,v=x=>x==null?'':esc(x);return `<div class='card'><h3>أسعار اليوم (د.ك للغرام)</h3><div class='row'><input type='number' inputmode='decimal' placeholder='غرام الذهب' value='${v(P.g)}' onchange='pxSet("g",this)'><input type='number' inputmode='decimal' placeholder='غرام الفضة' value='${v(P.s)}' onchange='pxSet("s",this)'></div><div class='mut'>يتحدث تلقائيًا. عدّل الرقم لتثبيته، وامسحه ليعود للتلقائي.${P.err?` <span class='no'>تعذّر التحديث (${esc(P.err)})</span>`:''}</div></div>`}
 
+function delT(i,j){S.books[i].topics.splice(j,1);save();R()}
+function topicRows(b,i){return (b.topics||[]).map((x,j)=>{const d=`<button class='x' onclick='delT(${i},${j})'><span class='ms' style='font-size:18px'>close</span></button>`;return x.h?`<div class='${x.h===1?'h1':'h2'}' style='display:flex;align-items:center'><span style='flex:1'>${esc(x.t)}</span>${d}</div>`:`<div class='it'><span class='${x.done?'mut':''}'>${esc(x.t)}</span><button class='${x.done?'':'g'}' onclick='td(${i},${j})'>${x.done?'✓ تم':'تم'}</button>${d}</div>`}).join('')}
+  
 R();
 </script>
 </body>
